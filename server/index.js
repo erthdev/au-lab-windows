@@ -1,9 +1,11 @@
 // -----------------------------------------------------------------------------
-// index.js — process entry point:  npm start
+// index.js - process entry point:  npm start
 //   open DB → migrate → bootstrap/seed → integrity self-check → listen
 // A failure in any startup step aborts with a clear message rather than serving
 // from a half-initialised database.
 // -----------------------------------------------------------------------------
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { config } from './config.js';
 import { createLogger, closeLogger } from './lib/logger.js';
 import { getDb, closeDb } from './db/connection.js';
@@ -52,6 +54,7 @@ async function main() {
   process.on('uncaughtException', (err) => { log.error('uncaughtException', { err }); });
 }
 
-if (import.meta.url === new URL(process.argv[1], 'file:').href || process.argv[1]?.endsWith('server/index.js')) {
+// Entry-point check that works on Windows paths (C:\\...) as well as POSIX paths.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((err) => { console.error('\nStartup failed:', err.message); log.error('startup failed', { err }); process.exit(1); });
 }
