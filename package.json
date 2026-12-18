@@ -4,7 +4,9 @@
   "description": "AU·LAB — Web-Based Laboratory Inventory and Resource Management System (Arellano University)",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.12" },
+  "engines": {
+    "node": ">=20.12"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
@@ -15,7 +17,8 @@
     "db:restore": "node scripts/restore.js",
     "db:check": "node scripts/check-integrity.js",
     "check": "node scripts/check-syntax.js",
-    "test": "node --test --test-concurrency=1 tests/*.test.js"
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "check:node": "node scripts/check-node.js"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
